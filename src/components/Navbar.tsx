@@ -37,10 +37,10 @@ export default function Navbar() {
           <i className="ph-fill ph-scales"></i>
           <div>
             <h2>Advocate Arvind Kumar</h2>
-            <span>High Court of Delhi</span>
+            <span>Civil Court of Motihari</span>
           </div>
         </Link>
-        
+
         <nav className={`nav-links ${isMobileMenuOpen ? "active" : ""}`}>
           <Link href="#home" style={{ color: activeSection === "home" ? "var(--text-primary)" : "var(--text-secondary)" }}>Home</Link>
           <Link href="#practice-areas" style={{ color: activeSection === "practice-areas" ? "var(--text-primary)" : "var(--text-secondary)" }}>Practice Areas</Link>
@@ -49,7 +49,7 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-actions">
-          <Link href="#contact" className="btn btn-primary">Book Consultation</Link>
+          <Link href="/consultation" className="btn btn-primary">Book Consultation</Link>
           <button className="mobile-menu-btn" aria-label="Toggle menu" onClick={toggleMenu}>
             <i className={`ph ${isMobileMenuOpen ? "ph-x" : "ph-list"}`}></i>
           </button>

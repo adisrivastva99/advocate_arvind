@@ -13,14 +13,14 @@ export default function Hero() {
             Precision.
           </h1>
           <p className="hero-subtitle">
-            Senior Counsel at the High Court of Delhi with over 15 years of dedicated service. Providing expert legal representation in Criminal Defense, Corporate Litigation, and Civil Disputes.
+            Senior Criminal Advocate at the Civil Court of Motihari with over 20 years of dedicated service. Providing expert legal representation in Criminal Defense, Corporate Litigation, and Civil Disputes.
           </p>
-          
+
           <div className="hero-cta">
-            <a href="#contact" className="btn btn-primary">Free Consultation</a>
+            <a href="/consultation" className="btn btn-primary">Paid Consultation</a>
             <a href="#results" className="btn btn-outline">View Case Results</a>
           </div>
-          
+
           <div className="trust-indicator">
             <div className="avatar-group">
               <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix&backgroundColor=e6e6e6" alt="Client 1" />
@@ -35,7 +35,7 @@ export default function Hero() {
                 <i className="ph-fill ph-star"></i>
                 <i className="ph-fill ph-star"></i>
               </div>
-              <span>Trusted by 500+ clients</span>
+              <span>Trusted by 300+ clients</span>
             </div>
           </div>
         </div>
@@ -43,7 +43,7 @@ export default function Hero() {
         <div className="hero-image-wrapper">
           <div className="hero-image-bg"></div>
           <img src="/images/advocate_portrait.png" alt="Advocate Arvind Kumar" className="hero-image" />
-          
+
           <div className="floating-badge">
             <div className="badge-icon">
               <i className="ph-fill ph-scales"></i>

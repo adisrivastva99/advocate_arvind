@@ -7,7 +7,7 @@ export default function Footer() {
             <i className="ph-fill ph-scales"></i>
             <div>
               <h2>Advocate Arvind</h2>
-              <span>Senior Counsel</span>
+              <span>Criminal Advocate</span>
             </div>
           </a>
           <p>Providing expert legal representation with a focus on integrity and results.</p>
@@ -58,7 +58,7 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      
+
       <div className="footer-bottom">
         <div className="container flex-between">
           <p>&copy; 2026 Advocate Arvind Kumar. All rights reserved.</p>
