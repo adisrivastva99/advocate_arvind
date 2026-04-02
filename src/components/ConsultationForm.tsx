@@ -27,6 +27,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
+import emailjs from "@emailjs/browser";
 
 const steps = [
   { id: "personal", title: "Personal Info" },
@@ -119,28 +120,47 @@ const ConsultationForm = () => {
     setApiError("");
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+      const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+      const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
-      if (response.ok) {
+      if (!serviceId || !templateId || !publicKey || 
+          serviceId === "your_service_id" || 
+          templateId === "your_template_id" || 
+          publicKey === "your_public_key") {
+        console.log("MOCK SUBMISSION: EmailJS not configured. Form data:", formData);
+        await new Promise((resolve) => setTimeout(resolve, 1500));
         setIsSuccess(true);
-      } else {
-        const errorData = await response.json();
-        setApiError(errorData.message || "Failed to submit. Please verify your .env.local email credentials are correct.");
-        toast.error("Submission Failed", {
-          description: errorData.message || "Failed to send the request. Please try again.",
+        toast.success("Request Submitted (Demo Mode)", {
+          description: "Configure EmailJS credentials to send actual emails.",
         });
+        return;
       }
+
+      const templateParams = {
+        to_email: "kumararvind38010@gmail.com",
+        from_name: formData.name,
+        from_email: formData.email,
+        phone: formData.phone || "Not provided",
+        case_type: formData.caseType,
+        category: formData.category,
+        primary_goal: formData.primaryGoal,
+        situation: formData.situation,
+        notice_status: formData.noticeStatus,
+        deadlines: formData.deadlines || "None mentioned",
+        timeline: formData.timeline,
+        budget: formData.budget,
+        accommodations: formData.accommodations.length > 0 ? formData.accommodations.join(", ") : "None selected",
+        additional_info: formData.additionalInfo || "None",
+      };
+
+      await emailjs.send(serviceId, templateId, templateParams, publicKey);
+      setIsSuccess(true);
     } catch (error) {
-      console.error(error);
-      setApiError("A network error occurred while submitting. Please try again.");
-      toast.error("An error occurred", {
-        description: "Something went wrong while submitting the form. Please try again later.",
+      console.error("Error submitting form:", error);
+      setApiError("Failed to submit the form. Please try again.");
+      toast.error("Submission Failed", {
+        description: "Failed to send the request. Please try again.",
       });
     } finally {
       setIsSubmitting(false);
