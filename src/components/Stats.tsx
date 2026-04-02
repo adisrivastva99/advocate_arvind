@@ -3,15 +3,15 @@ export default function Stats() {
     <section className="stats section">
       <div className="container stats-grid">
         <div className="stat-item">
-          <h3>15+</h3>
+          <h3>30+</h3>
           <p>YEARS EXPERIENCE</p>
         </div>
         <div className="stat-item">
-          <h3>500+</h3>
-          <p>CASES WON</p>
+          <h3>400+</h3>
+          <p>BIG CASES WON</p>
         </div>
         <div className="stat-item">
-          <h3>98%</h3>
+          <h3>95%</h3>
           <p>SUCCESS RATE</p>
         </div>
         <div className="stat-item">

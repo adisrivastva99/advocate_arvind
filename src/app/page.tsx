@@ -14,7 +14,7 @@ export default function Home() {
       <main>
         <Hero />
         <Stats />
-        <PracticeAreas />
+        <PracticeAreas featuredSlugs={['criminal-defense', 'contract-law', 'cyber-crime']} />
         <About />
         <Testimonials />
         <CTA />

@@ -33,7 +33,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container nav-container">
-        <Link href="#" className="logo">
+        <Link href="/#home" className="logo">
           <i className="ph-fill ph-scales"></i>
           <div>
             <h2>Advocate Arvind Kumar</h2>

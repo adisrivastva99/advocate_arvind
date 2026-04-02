@@ -45,15 +45,15 @@ export default function Footer() {
           <ul>
             <li>
               <i className="ph-fill ph-map-pin"></i>
-              <span>Chamber No. 104, Delhi High Court,<br />New Delhi, Delhi 110003</span>
+              <span>In Front of DBA forms counter Motihari Civil Court,<br />East Champaran, Motihari, Bihar 845401</span>
             </li>
             <li>
               <i className="ph-fill ph-phone"></i>
-              <span>+91 98765 43210</span>
+              <span>+91 79036 57486</span>
             </li>
             <li>
               <i className="ph-fill ph-envelope"></i>
-              <span>contact@advocatearvind.com</span>
+              <span>kumararvind38010@gmail.com</span>
             </li>
           </ul>
         </div>

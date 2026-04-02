@@ -15,28 +15,24 @@ export default function About() {
           <span className="section-subtitle">ABOUT THE ADVOCATE</span>
           <h2 className="section-title">A Legacy of Legal Excellence & Unwavering Commitment</h2>
           <p>
-            Arvind Kumar is a distinguished Senior Advocate practicing at the High Court of Delhi and the Supreme Court of India. With a robust academic background including an LL.M from the National Law University, he brings depth and clarity to every case.
+            Arvind Kumar is a distinguished Senior Advocate practicing at the Civil Court of Motihari. With a robust academic background including an M.A. LL.B from the S.K.J. Law College Muzaffarpur, he brings depth and clarity to every case.
           </p>
           <p>
-            Known for his meticulous preparation and commanding courtroom presence, Arvind has successfully represented high-profile corporate clients and individuals in complex litigation matters.
+            Known for his meticulous preparation and commanding courtroom presence, Arvind has successfully represented high-profile criminal cases and individuals in complex litigation matters.
           </p>
-          
+
           <ul className="about-list">
             <li>
               <div className="list-icon"><i className="ph-fill ph-graduation-cap"></i></div>
-              <span>LL.M. National Law University</span>
+              <span>S.J.K. Law College, Muzaffarpur</span>
             </li>
             <li>
               <div className="list-icon"><i className="ph-fill ph-certificate"></i></div>
               <span>Bar Council Member since 2008</span>
             </li>
             <li>
-              <div className="list-icon"><i className="ph-fill ph-trophy"></i></div>
-              <span>Best Criminal Lawyer Award 2022</span>
-            </li>
-            <li>
-              <div className="list-icon"><i className="ph-fill ph-globe-hemisphere-west"></i></div>
-              <span>International Arbitration Expert</span>
+              <div className="list-icon"><i className="ph-fill ph-graduation-cap"></i></div>
+              <span>PGDMM from IGNOU</span>
             </li>
           </ul>
         </div>

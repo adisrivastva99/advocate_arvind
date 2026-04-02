@@ -68,6 +68,9 @@ const ConsultationForm = () => {
   const router = useRouter();
   const [currentStep, setCurrentStep] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showReviewModal, setShowReviewModal] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [apiError, setApiError] = useState("");
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -111,20 +114,37 @@ const ConsultationForm = () => {
     }
   };
 
-  const handleSubmit = () => {
+  const handleFinalSubmit = async () => {
     setIsSubmitting(true);
+    setApiError("");
 
-    // Simulate API call
-    setTimeout(() => {
-      toast.success("Consultation Request Submitted!", {
-        description: "We will review your details and contact you shortly.",
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
       });
+
+      if (response.ok) {
+        setIsSuccess(true);
+      } else {
+        const errorData = await response.json();
+        setApiError(errorData.message || "Failed to submit. Please verify your .env.local email credentials are correct.");
+        toast.error("Submission Failed", {
+          description: errorData.message || "Failed to send the request. Please try again.",
+        });
+      }
+    } catch (error) {
+      console.error(error);
+      setApiError("A network error occurred while submitting. Please try again.");
+      toast.error("An error occurred", {
+        description: "Something went wrong while submitting the form. Please try again later.",
+      });
+    } finally {
       setIsSubmitting(false);
-      // Optional: Redirect back home
-      setTimeout(() => {
-        router.push("/");
-      }, 2000);
-    }, 1500);
+    }
   };
 
   // Check if step is valid for next button
@@ -144,6 +164,34 @@ const ConsultationForm = () => {
         return true;
     }
   };
+
+  if (isSuccess) {
+    return (
+      <div className="w-full max-w-lg mx-auto py-16 text-center">
+        <motion.div
+           initial={{ opacity: 0, scale: 0.9 }}
+           animate={{ opacity: 1, scale: 1 }}
+           className="bg-white rounded-3xl p-10 shadow-xl flex flex-col items-center border border-[#00E5FF]/20 relative overflow-hidden"
+        >
+          <div className="absolute inset-0 bg-gradient-to-b from-[#00E5FF]/5 to-transparent pointer-events-none" />
+          
+          <div className="w-24 h-24 bg-[#00E5FF]/10 text-[#00B8CC] rounded-full flex items-center justify-center mb-6 ring-4 ring-[#00E5FF]/20 relative z-10">
+            <Check className="h-12 w-12" />
+          </div>
+          <h2 className="text-3xl font-bold text-slate-900 mb-4 relative z-10">Request Submitted</h2>
+          <p className="text-lg text-slate-600 mb-8 max-w-sm relative z-10">
+            Thank you for your time. Your case will be reviewed soon.
+          </p>
+          <Button 
+            onClick={() => router.push('/')}
+            className="bg-[#00E5FF] hover:bg-[#00B8CC] text-black font-semibold rounded-2xl px-8 py-6 text-sm hover:scale-105 transition-all shadow-[0_4px_20px_rgba(0,229,255,0.2)] md:text-base relative z-10"
+          >
+            Return to Home
+          </Button>
+        </motion.div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full max-w-lg mx-auto py-8">
@@ -165,10 +213,10 @@ const ConsultationForm = () => {
                 className={cn(
                   "w-4 h-4 rounded-full cursor-pointer transition-colors duration-300",
                   index < currentStep
-                    ? "bg-primary"
+                    ? "bg-[#00E5FF]"
                     : index === currentStep
-                      ? "bg-primary ring-4 ring-primary/20"
-                      : "bg-muted",
+                      ? "bg-[#00E5FF] ring-4 ring-[#00E5FF]/20"
+                      : "bg-slate-600",
                 )}
                 onClick={() => {
                   if (index <= currentStep) {
@@ -181,8 +229,8 @@ const ConsultationForm = () => {
                 className={cn(
                   "text-xs mt-1.5 hidden sm:block",
                   index === currentStep
-                    ? "text-primary font-medium"
-                    : "text-muted-foreground",
+                    ? "text-[#00E5FF] font-medium"
+                    : "text-slate-400",
                 )}
               >
                 {step.title}
@@ -190,9 +238,9 @@ const ConsultationForm = () => {
             </motion.div>
           ))}
         </div>
-        <div className="w-full bg-muted h-1.5 rounded-full overflow-hidden mt-2">
+        <div className="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden mt-2">
           <motion.div
-            className="h-full bg-primary"
+            className="h-full bg-[#00E5FF]"
             initial={{ width: 0 }}
             animate={{ width: `${(currentStep / (steps.length - 1)) * 100}%` }}
             transition={{ duration: 0.3 }}
@@ -641,21 +689,7 @@ const ConsultationForm = () => {
               </motion.div>
             </AnimatePresence>
 
-            <CardFooter className="flex justify-between pt-6 pb-4">
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={prevStep}
-                  disabled={currentStep === 0}
-                  className="flex items-center gap-1 transition-all duration-300 rounded-2xl"
-                >
-                  <ChevronLeft className="h-4 w-4" /> Back
-                </Button>
-              </motion.div>
+            <CardFooter className="flex justify-end pt-6 pb-4">
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -663,12 +697,12 @@ const ConsultationForm = () => {
                 <Button
                   type="button"
                   onClick={
-                    currentStep === steps.length - 1 ? handleSubmit : nextStep
+                    currentStep === steps.length - 1 ? () => setShowReviewModal(true) : nextStep
                   }
                   disabled={!isStepValid() || isSubmitting}
                   className={cn(
                     "flex items-center gap-1 transition-all duration-300 rounded-2xl",
-                    currentStep === steps.length - 1 ? "bg-accent hover:bg-accent/90 focus:ring-accent text-white" : "",
+                    currentStep === steps.length - 1 ? "bg-[#00E5FF] hover:bg-[#00B8CC] text-black font-semibold border-none shadow-[0_4px_20px_rgba(0,229,255,0.2)]" : "",
                   )}
                 >
                   {isSubmitting ? (
@@ -701,6 +735,75 @@ const ConsultationForm = () => {
       >
         Step {currentStep + 1} of {steps.length}: {steps[currentStep].title}
       </motion.div>
+
+      {/* Review Modal */}
+      <AnimatePresence>
+        {showReviewModal && !isSuccess && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md"
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="bg-white rounded-3xl p-6 md:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative"
+            >
+              <h2 className="text-2xl font-bold text-slate-900 mb-2">Review Your Details</h2>
+              <p className="text-slate-500 mb-6">Please confirm that all your details are correct before submitting.</p>
+              
+              <div className="space-y-4 text-sm text-slate-700 bg-slate-50 border border-slate-100 p-6 rounded-2xl mb-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6">
+                  <div><strong className="text-slate-900 block text-xs uppercase tracking-wider mb-1">Name</strong> {formData.name}</div>
+                  <div><strong className="text-slate-900 block text-xs uppercase tracking-wider mb-1">Email</strong> {formData.email}</div>
+                  <div><strong className="text-slate-900 block text-xs uppercase tracking-wider mb-1">Phone</strong> {formData.phone || "N/A"}</div>
+                  <div><strong className="text-slate-900 block text-xs uppercase tracking-wider mb-1">Case Type</strong> {formData.caseType}</div>
+                  <div><strong className="text-slate-900 block text-xs uppercase tracking-wider mb-1">Category</strong> {formData.category}</div>
+                  <div><strong className="text-slate-900 block text-xs uppercase tracking-wider mb-1">Budget</strong> {formData.budget}</div>
+                  <div><strong className="text-slate-900 block text-xs uppercase tracking-wider mb-1">Timeline</strong> {formData.timeline}</div>
+                  <div><strong className="text-slate-900 block text-xs uppercase tracking-wider mb-1">Notice Status</strong> {formData.noticeStatus}</div>
+                  <div className="sm:col-span-2"><strong className="text-slate-900 block text-xs uppercase tracking-wider mt-2 mb-1">Goal</strong> {formData.primaryGoal}</div>
+                  <div className="sm:col-span-2"><strong className="text-slate-900 block text-xs uppercase tracking-wider mt-2 mb-1">Situation</strong> <span className="whitespace-pre-wrap">{formData.situation}</span></div>
+                  {formData.deadlines && <div className="sm:col-span-2"><strong className="text-slate-900 block text-xs uppercase tracking-wider mt-2 mb-1">Deadlines</strong> <span className="whitespace-pre-wrap">{formData.deadlines}</span></div>}
+                  {formData.accommodations.length > 0 && <div className="sm:col-span-2"><strong className="text-slate-900 block text-xs uppercase tracking-wider mt-2 mb-1">Accommodations</strong> {formData.accommodations.join(", ")}</div>}
+                  {formData.additionalInfo && <div className="sm:col-span-2"><strong className="text-slate-900 block text-xs uppercase tracking-wider mt-2 mb-1">Additional Info</strong> <span className="whitespace-pre-wrap">{formData.additionalInfo}</span></div>}
+                </div>
+              </div>
+
+              {apiError && (
+                <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm font-medium">
+                  {apiError}
+                </div>
+              )}
+
+              <div className="flex justify-end space-x-3 pt-2">
+                <Button 
+                  variant="outline" 
+                  onClick={() => setShowReviewModal(false)} 
+                  disabled={isSubmitting} 
+                  className="rounded-2xl px-6"
+                >
+                  Go Back
+                </Button>
+                <Button 
+                  onClick={handleFinalSubmit} 
+                  disabled={isSubmitting}
+                  className="bg-[#00E5FF] hover:bg-[#00B8CC] text-black font-semibold border-none shadow-[0_4px_20px_rgba(0,229,255,0.2)] rounded-2xl px-6 transition-all hover:scale-105"
+                >
+                  {isSubmitting ? (
+                    <><Loader2 className="h-4 w-4 animate-spin mr-2" /> Submitting...</>
+                  ) : (
+                    "Confirm & Submit"
+                  )}
+                </Button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

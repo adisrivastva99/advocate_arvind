@@ -9,7 +9,7 @@ export default function CTA() {
         <div className="cta-actions">
           <a href="/consultation" className="btn btn-primary">Book Consultation</a>
           <a href="tel:+917903657486" className="btn btn-outline contact-btn">
-            <i className="ph-fill ph-phone"></i> Call +91 790 365 7486
+            <i className="ph-fill ph-phone"></i> Call +91 79036 57486
           </a>
         </div>
       </div>
